@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+.about-me-section {
+  background-color: #17202a;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  font-family: 'Outfit', sans-serif;
+  color: #ffffff;
+  box-sizing: border-box;
+}
+
+.about-me-container {
+  max-width: 1100px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(280px, 340px) 1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+/* Vertical Video Card - Tight Wrap around Video */
+.vertical-card {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  /* Removes fixed aspect-ratio boxes so the video controls the exact border size */
+  height: fit-content;
+  border: 1.5 solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  background: transparent;
+  display: flex;
+}
+
+.card-video {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  border-radius: 20px;
+}
+
+.card-overlay-badge {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: rgba(23, 32, 42, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 5px 12px;
+  border-radius: 30px;
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  color: #f39c12;
+  backdrop-filter: blur(6px);
+  z-index: 2;
+}
+
+/* Right Content */
+.about-me-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.section-tag {
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  color: #f39c12;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.about-heading {
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #ffffff;
+  margin: 0 0 0.75rem 0;
+  line-height: 1.1;
+}
+
+.about-heading .highlight {
+  color: #f39c12;
+}
+
+.wavy-underline {
+  width: 140px;
+  height: 3px;
+  background: linear-gradient(90deg, #f39c12, transparent);
+  border-radius: 2px;
+  margin-bottom: 1.5rem;
+  transform-origin: left;
+}
+
+.about-text-group p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+  margin-bottom: 1rem;
+  font-weight: 300;
+}
+
+/* Responsive design */
+@media (max-width: 900px) {
+  .about-me-container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .vertical-card {
+    max-width: 280px;
+    margin: 0 auto;
+  }
+  
+  .about-me-content {
+    align-items: center;
+    text-align: center;
+  }
+  
+  .wavy-underline {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}

@@ -1,0 +1,308 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+.projects-section {
+  background-color: #17202a;
+  min-height: 85vh;
+  padding: 3rem 2rem;
+  font-family: 'Outfit', sans-serif;
+  color: #ffffff;
+  box-sizing: border-box;
+}
+
+.projects-container {
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+/* Header & Nav Arrows Row */
+.projects-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 1.8rem;
+}
+
+.projects-header {
+  text-align: left;
+}
+
+.section-tag {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: #f39c12;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  display: block;
+}
+
+.projects-heading {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 0.4rem 0;
+  letter-spacing: 0.5px;
+}
+
+.projects-heading .highlight {
+  color: #f39c12;
+}
+
+.wavy-underline {
+  width: 90px;
+  height: 2.5px;
+  background: linear-gradient(90deg, #f39c12, transparent);
+  border-radius: 2px;
+}
+
+/* Slider Arrow Buttons */
+.slider-nav-buttons {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.nav-arrow-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.8rem;
+}
+
+.nav-arrow-btn:hover {
+  background: #f39c12;
+  color: #17202a;
+  border-color: #f39c12;
+  transform: translateY(-2px);
+}
+
+/* Horizontal Scrollable Row Container */
+.projects-slider {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding-bottom: 1rem;
+  scrollbar-width: none;
+}
+
+.projects-slider::-webkit-scrollbar {
+  display: none;
+}
+
+/* Card Design */
+.project-card {
+  flex: 0 0 310px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(243, 156, 18, 0.4);
+}
+
+/* Larger Preview Area */
+.project-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  background-color: #0d161f; /* Matches your website's dark background */
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Shows 100% of your screenshot without cutting off the sides */
+}
+
+.project-number {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(23, 32, 42, 0.85);
+  border: 1px solid rgba(243, 156, 18, 0.3);
+  color: #fde68a;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 10px;
+  z-index: 2;
+}
+
+.project-image {
+  width: 100%;
+  height: 100%;
+  
+  transition: transform 0.4s ease;
+}
+
+.project-card:hover .project-image {
+  transform: scale(1.05);
+}
+
+.project-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 30, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.project-card:hover .project-image-overlay {
+  opacity: 1;
+}
+
+.overlay-live-btn {
+  background: #f39c12;
+  color: #17202a;
+  padding: 0.45rem 0.9rem;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Compact Content Area */
+.project-content {
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  flex-grow: 1;
+}
+
+.project-category {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #f39c12;
+  text-transform: uppercase;
+  margin-bottom: 0.15rem;
+}
+
+.project-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 0.3rem 0;
+  line-height: 1.2;
+}
+
+.project-description {
+  font-size: 0.74rem;
+  line-height: 1.35;
+  color: #cbd5e1;
+  font-weight: 300;
+  margin: 0 0 0.7rem 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Tech Stack Pills */
+.project-tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 0.7rem;
+}
+
+.tech-pill {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #fde68a;
+  font-size: 0.62rem;
+  padding: 2px 7px;
+  border-radius: 10px;
+}
+
+/* Action Buttons */
+.project-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.6rem;
+  margin-top: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.live-demo-btn {
+  flex: 1;
+  background: linear-gradient(135deg, #f39c12, #fde68a);
+  color: #17202a;
+  text-decoration: none;
+  padding: 0.38rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: transform 0.2s ease;
+}
+
+.live-demo-btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-icon {
+  font-size: 0.6rem;
+}
+
+.github-link-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  text-decoration: none;
+  padding: 0.38rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: background 0.2s ease;
+}
+
+.github-link-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .projects-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .projects-heading {
+    font-size: 1.8rem;
+  }
+}
