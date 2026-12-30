@@ -5,29 +5,44 @@ import ContactModal from './ContactModal';
 
 import {
   FaLinkedinIn,
-  FaGithub
+  FaGithub,
+  FaBars,
+  FaTimes
 } from 'react-icons/fa';
 
 import { SiFiverr } from 'react-icons/si';
 
 function Hero() {
   const [isContactOpen, setIsContactOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const handleGetInTouchClick = () => {
     setIsContactOpen(true);
+    setIsMenuOpen(false);
   };
+
+  const closeMenu = () => setIsMenuOpen(false);
 
   return (
     <section className="hero-section" id="home">
 
       {/* NAVBAR */}
       <header className="hero-navbar">
-        <div className="nav-links-group">
-          <a href="#home">HOME</a>
-          <a href="#about">ABOUT ME</a>
-          <a href="#skills">SKILLS</a>
-          <a href="#projects">PROJECTS</a>
-          <a href="#contact">CONTACT</a>
+        <button
+          type="button"
+          className="burger-btn"
+          aria-label="Toggle Menu"
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+        >
+          {isMenuOpen ? <FaTimes /> : <FaBars />}
+        </button>
+
+        <div className={`nav-links-group ${isMenuOpen ? 'open' : ''}`}>
+          <a href="#home" onClick={closeMenu}>HOME</a>
+          <a href="#about" onClick={closeMenu}>ABOUT ME</a>
+          <a href="#skills" onClick={closeMenu}>SKILLS</a>
+          <a href="#projects" onClick={closeMenu}>PROJECTS</a>
+          <a href="#contact" onClick={closeMenu}>CONTACT</a>
         </div>
 
         <div className="nav-top-buttons">
@@ -74,24 +89,19 @@ function Hero() {
 
       {/* FOOTER */}
       <footer className="hero-bottom-bar">
-        <p className="hero-caption">
-          Creating high-quality content & web apps that help
-          <br />
-          brands build trust and drive results.
-        </p>
 
         <div className="hero-social-links">
           <a
-            href="https://www.linkedin.com/in/YOUR-PROFILE/"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="LinkedIn"
-          >
-            <FaLinkedinIn />
-          </a>
+  href="https://www.linkedin.com/in/areeba-rabel-fullstack-mern-dev/"
+  target="_blank"
+  rel="noopener noreferrer"
+  title="LinkedIn"
+>
+  <FaLinkedinIn />
+</a>
 
           <a
-            href="https://github.com/YOUR-USERNAME"
+            href="https://github.com/AreebaRabel"
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub"

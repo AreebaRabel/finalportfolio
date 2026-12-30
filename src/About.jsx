@@ -43,7 +43,7 @@ const AboutMe = () => {
   }, []);
 
   return (
-    <section className="about-me-section">
+    <section id="about" className="about-me-section">
       <div className="about-me-container">
         {/* Left Side: Vertical Video Card */}
         <div className="vertical-card" ref={cardRef}>

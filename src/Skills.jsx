@@ -1,121 +1,60 @@
-import React, { useState } from 'react';
-import { 
-  FaHtml5, FaJs, FaReact, FaNodeJs, FaGitAlt, FaGithub, FaFigma, FaDatabase, FaCss3Alt 
+import React from 'react';
+import {
+  FaHtml5, FaCss3Alt, FaJs, FaReact, FaNodeJs,
+  FaGitAlt, FaGithub, FaFigma, FaDatabase
 } from 'react-icons/fa';
-import { 
-  SiTypescript, SiNextdotjs, SiTailwindcss, SiExpress, SiMongodb, SiVite, SiPostman, SiBootstrap 
+import {
+  SiTypescript, SiNextdotjs, SiTailwindcss, SiExpress,
+  SiMongodb, SiVite, SiPostman, SiBootstrap
 } from 'react-icons/si';
 import './Skills.css';
 
+const skillsData = [
+  { name: 'HTML', icon: <FaHtml5 />, color: '#e34f26' },
+  { name: 'CSS', icon: <FaCss3Alt />, color: '#264de4' },
+  { name: 'JAVASCRIPT', icon: <FaJs />, color: '#f7df1e' },
+  { name: 'TYPESCRIPT', icon: <SiTypescript />, color: '#3178c6' },
+  { name: 'REACT', icon: <FaReact />, color: '#61dafb' },
+  { name: 'NEXT.JS', icon: <SiNextdotjs />, color: '#FDE68A' },
+  { name: 'TAILWIND', icon: <SiTailwindcss />, color: '#38bdf8' },
+  { name: 'BOOTSTRAP', icon: <SiBootstrap />, color: '#7952b3' },
+  { name: 'NODE.JS', icon: <FaNodeJs />, color: '#3c873a' },
+  { name: 'EXPRESS', icon: <SiExpress />, color: '#FDE68A' },
+  { name: 'MONGODB', icon: <SiMongodb />, color: '#47a248' },
+  { name: 'DATABASE', icon: <FaDatabase />, color: '#3b82f6' },
+  { name: 'GIT', icon: <FaGitAlt />, color: '#f05032' },
+  { name: 'GITHUB', icon: <FaGithub />, color: '#FDE68A' },
+  { name: 'POSTMAN', icon: <SiPostman />, color: '#ff6c37' },
+  { name: 'VITE', icon: <SiVite />, color: '#646cff' },
+  { name: 'FIGMA', icon: <FaFigma />, color: '#f24e1e' },
+];
+
 const Skills = () => {
-  const [showAll, setShowAll] = useState(false);
-
-  const marqueeSkills = [
-    "HTML5", "CSS3", "JavaScript (ES6+)", "TypeScript", "React.js", 
-    "Next.js", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", 
-    "Git & GitHub", "UI/UX Design", "Figma", "Redux Toolkit", "REST APIs"
-  ];
-
   return (
     <section className="skills-section" id="skills">
-      {/* Moving Marquee Ticker */}
-      <div className="skills-marquee-container">
-        <div className="skills-marquee-track">
-          {marqueeSkills.concat(marqueeSkills).map((skill, index) => (
-            <span key={index} className="marquee-item">
-              <span className="marquee-dot">✦</span> {skill}
-            </span>
-          ))}
-        </div>
-      </div>
-
       <div className="skills-container">
         {/* Section Header */}
         <div className="skills-header">
-          <span className="section-tag">02 / EXPERTISE</span>
-          <h2 className="skills-heading">MY <span className="highlight">SKILLS</span></h2>
-          <div className="wavy-underline"></div>
+          <span className="header-line"></span>
+          <span className="header-dot"></span>
+          <h2 className="skills-heading">SKILLS</h2>
         </div>
 
-        {/* 3 Cards in One Row (Initial View) */}
-        <div className="skills-grid">
-          {/* Card 1 */}
-          <div className="skill-card">
-            <div className="skill-icons-row">
-              <span className="icon-badge html"><FaHtml5 /></span>
-              <span className="icon-badge js"><FaJs /></span>
-              <span className="icon-badge ts"><SiTypescript /></span>
-              <span className="icon-badge react"><FaReact /></span>
-              <span className="icon-badge next"><SiNextdotjs /></span>
-            </div>
-            <h3>Front-End Development</h3>
-            <p>Building engaging and user-friendly web interfaces using modern frameworks.</p>
+        {/* Outer Dark Grid Box */}
+        <div className="skills-box">
+          <div className="skills-grid">
+            {skillsData.map((skill, index) => (
+              <div className="skill-card" key={index}>
+                <div
+                  className="skill-icon"
+                  style={{ color: skill.color }}
+                >
+                  {skill.icon}
+                </div>
+                <span className="skill-name">{skill.name}</span>
+              </div>
+            ))}
           </div>
-
-          {/* Card 2 */}
-          <div className="skill-card">
-            <div className="skill-icons-row">
-              <span className="icon-badge css"><FaCss3Alt /></span>
-              <span className="icon-badge tailwind"><SiTailwindcss /></span>
-              <span className="icon-badge bootstrap"><SiBootstrap /></span>
-            </div>
-            <h3>Styling & Design</h3>
-            <p>Crafting visually appealing and responsive designs with advanced styling tools.</p>
-          </div>
-
-          {/* Card 3 */}
-          <div className="skill-card">
-            <div className="skill-icons-row">
-              <span className="icon-badge node"><FaNodeJs /></span>
-              <span className="icon-badge express"><SiExpress /></span>
-            </div>
-            <h3>Back-End Development</h3>
-            <p>Developing robust server-side logic and APIs for dynamic web applications.</p>
-          </div>
-        </div>
-
-        {/* Expandable Extra Skills Row (Shown on click) */}
-        <div className={`expandable-skills-grid ${showAll ? 'open' : 'closed'}`}>
-          {/* Card 4 */}
-          <div className="skill-card">
-            <div className="skill-icons-row">
-              <span className="icon-badge db"><FaDatabase /></span>
-              <span className="icon-badge mongo"><SiMongodb /></span>
-            </div>
-            <h3>Database Management</h3>
-            <p>Designing databases to ensure secure and efficient data storage and retrieval.</p>
-          </div>
-
-          {/* Card 5 */}
-          <div className="skill-card">
-            <div className="skill-icons-row">
-              <span className="icon-badge git"><FaGitAlt /></span>
-              <span className="icon-badge github"><FaGithub /></span>
-              <span className="icon-badge postman"><SiPostman /></span>
-              <span className="icon-badge vite"><SiVite /></span>
-            </div>
-            <h3>Version Control & Tools</h3>
-            <p>Effectively managing code and collaborating on projects with Git & tools.</p>
-          </div>
-
-          {/* Card 6 */}
-          <div className="skill-card">
-            <div className="skill-icons-row">
-              <span className="icon-badge figma"><FaFigma /></span>
-            </div>
-            <h3>UI/UX Design</h3>
-            <p>Designing intuitive and user-centric interfaces with wireframing and prototyping.</p>
-          </div>
-        </div>
-
-        {/* Toggle Button */}
-        <div className="skills-toggle-container">
-          <button 
-            className="explore-skills-btn" 
-            onClick={() => setShowAll(!showAll)}
-          >
-            {showAll ? 'See Fewer ⌃' : 'Explore All Skills ↓'}
-          </button>
         </div>
       </div>
     </section>

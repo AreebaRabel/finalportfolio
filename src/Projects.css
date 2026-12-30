@@ -1,32 +1,40 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
 
+/* =====================================
+   PROJECTS SECTION
+===================================== */
+
 .projects-section {
   background-color: #17202a;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   min-height: 85vh;
-  padding: 3rem 2rem;
+  padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 4vw, 2rem);
   font-family: 'Outfit', sans-serif;
   color: #ffffff;
   box-sizing: border-box;
+  overflow: hidden;
 }
 
 .projects-container {
+  width: 100%;
   max-width: 1250px;
+  min-width: 0;
   margin: 0 auto;
 }
 
-/* Header & Nav Arrows Row */
-.projects-header-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
+/* =====================================
+   HEADER
+===================================== */
+
+.projects-header {
+  min-width: 0;
+  text-align: left;
   margin-bottom: 1.8rem;
 }
 
-.projects-header {
-  text-align: left;
-}
-
-.section-tag {
+.projects-header .section-tag {
   font-size: 0.75rem;
   letter-spacing: 2px;
   color: #f39c12;
@@ -37,59 +45,90 @@
 }
 
 .projects-heading {
-  font-size: 2.2rem;
+  font-size: clamp(1.7rem, 3.5vw, 2.5rem);
   font-weight: 700;
   color: #ffffff;
-  margin: 0 0 0.4rem 0;
+  margin: 0 0 0.5rem;
   letter-spacing: 0.5px;
+  line-height: 1.2;
 }
 
 .projects-heading .highlight {
   color: #f39c12;
 }
 
-.wavy-underline {
+.projects-header .wavy-underline {
   width: 90px;
   height: 2.5px;
   background: linear-gradient(90deg, #f39c12, transparent);
   border-radius: 2px;
 }
 
-/* Slider Arrow Buttons */
-.slider-nav-buttons {
+/* =====================================
+   SLIDER WRAPPER & SIDE ARROWS
+===================================== */
+
+.projects-slider-wrapper {
+  position: relative;
   display: flex;
-  gap: 0.6rem;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-width: 0;
 }
 
 .nav-arrow-btn {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #ffffff;
-  width: 38px;
-  height: 38px;
+  flex-shrink: 0;
+  background: rgba(23, 32, 42, 0.92);
+  border: 1px solid rgba(243, 156, 18, 0.55);
+  color: #fde68a;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.3s ease;
-  font-size: 0.8rem;
+  transition: all 0.25s ease;
+  font-size: 0.9rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  z-index: 5;
 }
 
 .nav-arrow-btn:hover {
   background: #f39c12;
   color: #17202a;
   border-color: #f39c12;
-  transform: translateY(-2px);
+  transform: scale(1.06);
 }
 
-/* Horizontal Scrollable Row Container */
+.nav-arrow-btn:focus-visible {
+  outline: 2px solid #f39c12;
+  outline-offset: 4px;
+}
+
+/* =====================================
+   HORIZONTAL PROJECT SLIDER
+===================================== */
+
 .projects-slider {
   display: flex;
+  align-items: center;
   gap: 1.5rem;
+
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+
   overflow-x: auto;
+  overflow-y: hidden;
+
   scroll-behavior: smooth;
-  padding-bottom: 1rem;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+
+  padding: 0.5rem 0 1.2rem;
+
   scrollbar-width: none;
 }
 
@@ -97,18 +136,31 @@
   display: none;
 }
 
-/* Card Design */
+/* =====================================
+   PROJECT CARD
+===================================== */
+
 .project-card {
   flex: 0 0 310px;
+  min-width: 0;
+
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 16px;
+
   overflow: hidden;
+
   display: flex;
   flex-direction: column;
+
   backdrop-filter: blur(10px);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-  transition: transform 0.3s ease, border-color 0.3s ease;
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
+
+  scroll-snap-align: start;
 }
 
 .project-card:hover {
@@ -116,13 +168,75 @@
   border-color: rgba(243, 156, 18, 0.4);
 }
 
-/* Larger Preview Area */
+/* =====================================
+   COMPACT COMING SOON CARD
+===================================== */
+
+.project-card--coming-soon {
+  flex: 0 0 190px;
+  align-self: center;
+  border: 1.5px dashed rgba(243, 156, 18, 0.45);
+  background: rgba(243, 156, 18, 0.03);
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.project-card--coming-soon:hover {
+  border-color: rgba(243, 156, 18, 0.75);
+}
+
+.coming-soon-content {
+  padding: 1.35rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.coming-soon-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(243, 156, 18, 0.12);
+  border: 1px solid rgba(243, 156, 18, 0.35);
+  color: #fde68a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.coming-soon-tag {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: #f39c12;
+  background: rgba(243, 156, 18, 0.1);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+.project-card--coming-soon .project-title {
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* =====================================
+   PROJECT IMAGE
+===================================== */
+
 .project-image-wrapper {
   position: relative;
+
   width: 100%;
-  height: 220px;
-  background-color: #0d161f; /* Matches your website's dark background */
+  height: 175px;
+  flex-shrink: 0;
+
+  background-color: #0d161f;
+
   overflow: hidden;
+
   display: flex;
   align-items: center;
   justify-content: center;
@@ -131,41 +245,58 @@
 .project-image {
   width: 100%;
   height: 100%;
-  object-fit: contain; /* Shows 100% of your screenshot without cutting off the sides */
+
+  object-position: center;
+
+  display: block;
+
+  transition: transform 0.4s ease;
+}
+
+.project-image--contain {
+  object-fit: contain;
+}
+
+.project-image--cover {
+  object-fit: cover;
+}
+
+.project-card:hover .project-image {
+  transform: scale(1.03);
 }
 
 .project-number {
   position: absolute;
   top: 10px;
   left: 10px;
+
   background: rgba(23, 32, 42, 0.85);
   border: 1px solid rgba(243, 156, 18, 0.3);
+
   color: #fde68a;
   font-size: 0.65rem;
   font-weight: 700;
+
   padding: 3px 8px;
   border-radius: 10px;
+
   z-index: 2;
 }
 
-.project-image {
-  width: 100%;
-  height: 100%;
-  
-  transition: transform 0.4s ease;
-}
-
-.project-card:hover .project-image {
-  transform: scale(1.05);
-}
+/* =====================================
+   IMAGE OVERLAY
+===================================== */
 
 .project-image-overlay {
   position: absolute;
   inset: 0;
+
   background: rgba(15, 23, 30, 0.65);
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   opacity: 0;
   transition: opacity 0.3s ease;
 }
@@ -177,94 +308,128 @@
 .overlay-live-btn {
   background: #f39c12;
   color: #17202a;
+
   padding: 0.45rem 0.9rem;
   border-radius: 20px;
+
   font-size: 0.78rem;
   font-weight: 600;
+
   text-decoration: none;
+
   display: inline-flex;
   align-items: center;
   gap: 5px;
 }
 
-/* Compact Content Area */
+/* =====================================
+   PROJECT CONTENT
+===================================== */
+
 .project-content {
-  padding: 1rem 1.1rem;
+  padding: 0.85rem 1rem;
+
   display: flex;
   flex-direction: column;
+
   text-align: left;
   flex-grow: 1;
+  min-width: 0;
 }
 
 .project-category {
-  font-size: 0.6rem;
+  font-size: 0.65rem;
   font-weight: 600;
   letter-spacing: 1px;
   color: #f39c12;
   text-transform: uppercase;
-  margin-bottom: 0.15rem;
+  margin-bottom: 0.25rem;
 }
 
 .project-title {
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 700;
   color: #ffffff;
-  margin: 0 0 0.3rem 0;
-  line-height: 1.2;
+
+  margin: 0 0 0.4rem;
+  line-height: 1.3;
+
+  overflow-wrap: anywhere;
 }
 
 .project-description {
-  font-size: 0.74rem;
-  line-height: 1.35;
+  font-size: 0.78rem;
+  line-height: 1.45;
   color: #cbd5e1;
   font-weight: 300;
-  margin: 0 0 0.7rem 0;
+
+  margin: 0 0 0.75rem;
+
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
+
   overflow: hidden;
 }
 
-/* Tech Stack Pills */
+/* =====================================
+   TECH STACK
+===================================== */
+
 .project-tech-stack {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  margin-bottom: 0.7rem;
+  gap: 6px;
+
+  margin-bottom: 0.75rem;
 }
 
 .tech-pill {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
+
   color: #fde68a;
-  font-size: 0.62rem;
-  padding: 2px 7px;
+
+  font-size: 0.65rem;
+  padding: 4px 8px;
+
   border-radius: 10px;
 }
 
-/* Action Buttons */
+/* =====================================
+   PROJECT ACTIONS
+===================================== */
+
 .project-actions {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding-top: 0.6rem;
+  gap: 0.6rem;
+
+  padding-top: 0.65rem;
   margin-top: auto;
+
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .live-demo-btn {
   flex: 1;
+
   background: linear-gradient(135deg, #f39c12, #fde68a);
   color: #17202a;
+
   text-decoration: none;
-  padding: 0.38rem 0.6rem;
+
+  padding: 0.45rem 0.7rem;
   border-radius: 6px;
-  font-size: 0.75rem;
+
+  font-size: 0.78rem;
   font-weight: 600;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 5px;
+
   transition: transform 0.2s ease;
 }
 
@@ -273,21 +438,26 @@
 }
 
 .btn-icon {
-  font-size: 0.6rem;
+  font-size: 0.65rem;
 }
 
 .github-link-btn {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.1);
+
   color: #ffffff;
   text-decoration: none;
-  padding: 0.38rem 0.6rem;
+
+  padding: 0.45rem 0.7rem;
   border-radius: 6px;
-  font-size: 0.75rem;
+
+  font-size: 0.78rem;
   font-weight: 500;
+
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
+
   transition: background 0.2s ease;
 }
 
@@ -295,14 +465,158 @@
   background: rgba(255, 255, 255, 0.1);
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-  .projects-header-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
+/* =====================================
+   TABLETS
+===================================== */
+
+@media (max-width: 900px) {
+  .projects-section {
+    min-height: auto;
+    padding: 3.5rem 1.5rem;
   }
+
+  .projects-container {
+    max-width: 100%;
+  }
+
+  .project-card {
+    flex-basis: 290px;
+  }
+
+  .project-card--coming-soon {
+    flex-basis: 175px;
+  }
+
+  .project-image-wrapper {
+    height: 165px;
+  }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+  .projects-section {
+    padding: 3rem 16px;
+    min-height: auto;
+  }
+
+  .projects-header {
+    width: 100%;
+    margin-bottom: 1.3rem;
+  }
+
   .projects-heading {
-    font-size: 1.8rem;
+    font-size: clamp(1.55rem, 6.5vw, 2rem);
+    line-height: 1.25;
+  }
+
+  .projects-header .section-tag {
+    font-size: 0.68rem;
+  }
+
+  .projects-slider-wrapper {
+    gap: 0.4rem;
+  }
+
+  .nav-arrow-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 0.8rem;
+  }
+
+  .projects-slider {
+    width: 100%;
+    gap: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .project-card {
+    flex: 0 0 min(310px, 100%);
+    width: min(310px, 100%);
+  }
+
+  .project-card--coming-soon {
+    flex: 0 0 170px;
+    width: 170px;
+  }
+
+  .project-image-wrapper {
+    height: clamp(145px, 45vw, 170px);
+  }
+
+  .project-content {
+    padding: 0.85rem;
+  }
+
+  .project-title {
+    font-size: 1rem;
+  }
+
+  .project-description {
+    font-size: 0.78rem;
+  }
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 360px) {
+  .projects-section {
+    padding: 2.5rem 12px;
+  }
+
+  .projects-heading {
+    font-size: 1.5rem;
+  }
+
+  .projects-slider {
+    gap: 0.8rem;
+  }
+
+  .project-card {
+    flex-basis: 100%;
+    width: 100%;
+  }
+
+  .project-card--coming-soon {
+    flex-basis: 155px;
+    width: 155px;
+  }
+
+  .project-image-wrapper {
+    height: 145px;
+  }
+
+  .project-content {
+    padding: 0.8rem;
+  }
+
+  .project-tech-stack {
+    gap: 4px;
+  }
+
+  .tech-pill {
+    font-size: 0.6rem;
+  }
+}
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-slider {
+    scroll-behavior: auto;
+  }
+
+  .project-card,
+  .project-image,
+  .nav-arrow-btn,
+  .live-demo-btn,
+  .github-link-btn {
+    transition: none;
   }
 }

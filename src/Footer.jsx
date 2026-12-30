@@ -79,7 +79,7 @@ const Footer = () => {
             </div>
             <div className="info-block">
               <span className="info-label">PHONE</span>
-              <span className="info-value">+92 3XXXXXXXXX</span>
+              <span className="info-value">+92 3012434137</span>
             </div>
           </div>
         </div>
@@ -97,19 +97,11 @@ const Footer = () => {
         {/* Column 1: Brand & Newsletter */}
         <div className="footer-col brand-col">
           <h2 className="footer-logo">AREEBA<span className="dot">.</span></h2>
-          <p className="footer-tagline">Front-End Developer & UI/UX Designer</p>
+          <p className="footer-tagline">FULL STACK MERN DEVELOPER</p>
           
-          <div className="newsletter-box">
-            <h4>Stay Updated</h4>
-            <form onSubmit={handleSubscribe} className="newsletter-form">
-              <input type="hidden" name="to_email" value="rabelareeba@gmail.com" />
-              <div className="input-group">
-                <input type="email" name="email" required placeholder="Enter your email" />
-                <button type="submit" className="subscribe-btn">Subscribe</button>
-              </div>
-              {subStatus && <span className="sub-status">{subStatus}</span>}
-            </form>
-          </div>
+          <h3 className="brand-cta-text">Let's Work Together.</h3>
+
+
         </div>
 
         {/* Column 2: Navigation Links */}
@@ -127,8 +119,8 @@ const Footer = () => {
         <div className="footer-col">
           <h3>Profiles</h3>
           <ul>
-            <li><a href="https://linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a></li>
-            <li><a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/areeba-rabel-fullstack-mern-dev/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+            <li><a href="https://github.com/AreebaRabel" target="_blank" rel="noreferrer">GitHub</a></li>
             <li><a href="https://upwork.com" target="_blank" rel="noreferrer">Upwork</a></li>
             <li><a href="https://fiverr.com" target="_blank" rel="noreferrer">Fiverr</a></li>
           </ul>
@@ -138,22 +130,29 @@ const Footer = () => {
         <div className="footer-col">
           <h3>Services</h3>
           <ul>
-            <li><span>Web Development</span></li>
-            <li><span>UI/UX Prototyping</span></li>
-            <li><span>React SPA Apps</span></li>
-            <li><span>GSAP Animations</span></li>
+            <li><span>Full Stack MERN Development</span></li>
+<li><span>React.js Frontend Development</span></li>
+<li><span>Node.js & Express.js Backend</span></li>
+<li><span>MongoDB Database Integration</span></li>
           </ul>
         </div>
 
         {/* Column 5: Contact Us */}
         <div className="footer-col contact-col">
           <h3>Contact Us</h3>
-          <p className="contact-info">📞 +92 3XXXXXXXXX</p>
+          <p className="contact-info">📞 +92 3012434037</p>
           <p className="contact-info">✉️ rabelareeba@gmail.com</p>
 
           <div className="footer-socials">
-            <a href="https://linkedin.com" target="_blank" rel="noreferrer" title="LinkedIn"><FaLinkedinIn /></a>
-            <a href="https://github.com" target="_blank" rel="noreferrer" title="GitHub"><FaGithub /></a>
+           <a
+  href="https://www.linkedin.com/in/areeba-rabel-fullstack-mern-dev/"
+  target="_blank"
+  rel="noopener noreferrer"
+  title="LinkedIn"
+>
+  <FaLinkedinIn />
+</a>
+            <a href="https://github.com/AreebaRabel" target="_blank" rel="noreferrer" title="GitHub"><FaGithub /></a>
             <a href="https://upwork.com" target="_blank" rel="noreferrer" title="Upwork"><FaGlobe /></a>
             <a href="https://fiverr.com" target="_blank" rel="noreferrer" title="Fiverr"><SiFiverr /></a>
           </div>
